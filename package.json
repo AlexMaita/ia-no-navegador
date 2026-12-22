@@ -1,0 +1,33 @@
+{
+  "name": "ia-no-navegador",
+  "version": "1.0.0",
+  "description": "Três demonstrações de IA que rodam no computador de quem usa, sem servidor de IA.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Alex Maita",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "browser-sync start --config bs-config.cjs",
+    "classificador": "node classificador/index.js",
+    "avaliar": "node recomendador/avaliar.js",
+    "test": "node --test \"testes/*.test.js\""
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0",
+    "@tensorflow/tfjs-vis": "1.5.1"
+  },
+  "devDependencies": {
+    "browser-sync": "3.0.4"
+  },
+  "peerDependencies": {
+    "@tensorflow/tfjs-node": "4.22.0"
+  },
+  "peerDependenciesMeta": {
+    "@tensorflow/tfjs-node": {
+      "optional": true
+    }
+  }
+}

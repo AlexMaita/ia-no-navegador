@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recomendador de livros | IA no navegador</title>
+    <meta name="description" content="Rede neural que aprende no próprio navegador a recomendar livros." />
+    <link rel="icon" href="../comum/icone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <script src="../node_modules/@tensorflow/tfjs-vis/dist/tfjs-vis.umd.min.js" defer></script>
+    <script type="module" src="tela.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Páginas"><a href="../">Sumário</a> <a href="./" aria-current="page">Recomendador</a> <a href="../chrome-ia/">IA do Chrome</a></nav>
+    <main>
+      <header>
+        <h1>Recomendador de livros</h1>
+        <p>
+          Uma rede neural pequena aprende, no seu computador, que leitor tende a comprar que livro. A livraria é inventada:
+          200 leitores e 60 livros gerados por regras de gosto que a rede não conhece.
+        </p>
+      </header>
+
+      <section aria-labelledby="titulo-treino">
+        <h2 id="titulo-treino">Treino</h2>
+        <div class="controle">
+          <button id="treinar" type="button">Treinar a rede</button>
+          <progress id="epocas" value="0" aria-label="Épocas concluídas"></progress>
+          <p id="andamento" role="status">São 12 mil pares de leitor e livro. O treino leva alguns segundos.</p>
+        </div>
+        <div class="colunas">
+          <figure id="perda">
+            <figcaption>Perda por época: <output>sem treino ainda</output></figcaption>
+            <div class="grafico"></div>
+          </figure>
+          <figure id="acuracia">
+            <figcaption>Acurácia por época: <output>sem treino ainda</output></figcaption>
+            <div class="grafico"></div>
+          </figure>
+        </div>
+        <p class="nota">
+          A acurácia engana aqui. Responder "não compra" para todos os pares já acertaria <strong id="sempre-nao"></strong>, porque
+          cada leitor compra poucos livros. O quadro abaixo mede o que importa para a loja.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-acertos">
+        <h2 id="titulo-acertos">A rede vale a pena?</h2>
+        <p>
+          Uma compra de cada leitor ficou escondida do treino. O número diz em quantos leitores ela apareceu entre as 5 primeiras
+          recomendações.
+        </p>
+        <table id="acertos">
+          <thead>
+            <tr><th scope="col">Quem recomenda</th><th scope="col">Acerto</th><td></td></tr>
+          </thead>
+          <tbody>
+            <tr data-metodo="acaso"><th scope="row">Sorteio</th><td class="valor">...</td><td class="barra"></td></tr>
+            <tr data-metodo="maisVendidos"><th scope="row">Mais vendidos da loja</th><td class="valor">...</td><td class="barra"></td></tr>
+            <tr data-metodo="maisVendidosDoGenero"><th scope="row">Mais vendidos do gênero que o leitor mais compra</th><td class="valor">...</td><td class="barra"></td></tr>
+            <tr data-metodo="rede" class="destaque"><th scope="row">Rede neural</th><td class="valor">...</td><td class="barra"></td></tr>
+            <tr data-metodo="teto"><th scope="row">Teto: as próprias regras que geraram os dados</th><td class="valor">...</td><td class="barra"></td></tr>
+          </tbody>
+        </table>
+        <p class="nota">
+          Com 200 leitores, cada número tem margem de uns 6 pontos para mais ou para menos. O comando <code>npm run avaliar</code> repete a conta com
+          cinco sementes.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-loja">
+        <h2 id="titulo-loja">Loja</h2>
+        <div class="controle">
+          <label for="leitor">Leitor</label>
+          <select id="leitor"></select>
+          <p id="idade"></p>
+        </div>
+        <h3>Estante do leitor</h3>
+        <ul id="estante"></ul>
+        <ul id="legenda" class="legenda" aria-hidden="true"></ul>
+        <p>Compra escondida do treino: <strong id="escondida"></strong></p>
+        <div class="colunas">
+          <div>
+            <h3>Sugestão da rede</h3>
+            <ol id="lista-rede" class="fichas"><li class="vazia">Treine a rede para ver a lista dela.</li></ol>
+          </div>
+          <div>
+            <h3>Mais vendidos</h3>
+            <ol id="lista-vendas" class="fichas"></ol>
+          </div>
+        </div>
+        <details>
+          <summary>Catálogo completo (60 livros)</summary>
+          <div class="rolagem" tabindex="0" role="region" aria-label="Catálogo completo">
+            <table id="catalogo">
+              <thead>
+                <tr>
+                  <th scope="col">Livro</th><th scope="col">Gênero</th><th scope="col">Formato</th>
+                  <th scope="col" class="numero">Preço</th><th scope="col" class="numero">Vendas</th><td></td>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

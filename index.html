@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IA no navegador</title>
+    <meta name="description" content="Três demonstrações de IA que rodam no computador de quem usa, sem servidor de IA." />
+    <link rel="icon" href="comum/icone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>IA no navegador</h1>
+      <p>
+        Três demonstrações que treinam ou usam modelos no computador de quem abre a página. Nenhum texto, foto ou compra vai para um
+        servidor de IA. O cenário é uma livraria inventada.
+      </p>
+      <ol class="sumario">
+        <li>
+          <h2><span>1. Classificador de leitores</span> <span>no terminal</span></h2>
+          <p>
+            Rede neural pequena que recebe idade, livros por ano, gênero e formato preferidos e diz se o leitor é ocasional, regular ou
+            assíduo, com a probabilidade de cada resposta. Roda no Node, então não tem página: use <code>npm run classificador</code>.
+          </p>
+          <pre class="terminal" tabindex="0" aria-label="Trecho da saída do classificador">Márcia, 45 anos, 15 livros por ano, ficção, digital
+  ocasional    0.2%
+  regular     51.5%  ███████████████
+  assíduo     48.4%  ███████████████</pre>
+        </li>
+        <li>
+          <h2><span>2. Recomendador de livros</span> <a href="recomendador/" aria-label="Abrir o recomendador">abrir</a></h2>
+          <p>
+            Loja com 60 livros e 200 leitores. A rede treina num Web Worker, com gráficos ao vivo, e é comparada com a lista de mais
+            vendidos em compras que ela não viu.
+          </p>
+        </li>
+        <li>
+          <h2><span>3. IA do Chrome</span> <a href="chrome-ia/" aria-label="Abrir a IA do Chrome">abrir</a></h2>
+          <p>
+            Conversa com o modelo que vem no Chrome, com imagem, áudio e tradução. A página verifica o que o seu navegador oferece e
+            explica o que falta. Sem o modelo, mostra exemplos escritos à mão.
+          </p>
+        </li>
+      </ol>
+    </main>
+  </body>
+</html>

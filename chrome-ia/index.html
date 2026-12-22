@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IA do Chrome | IA no navegador</title>
+    <meta name="description" content="Conversa com o modelo embutido no Chrome, com imagem, áudio e tradução." />
+    <link rel="icon" href="../comum/icone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <script type="module" src="tela.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Páginas"><a href="../">Sumário</a> <a href="../recomendador/">Recomendador</a> <a href="./" aria-current="page">IA do Chrome</a></nav>
+    <main>
+      <header>
+        <h1>IA do Chrome</h1>
+        <p>
+          O Chrome para computador tem um modelo de linguagem próprio, o Gemini Nano. Depois de baixado, ele responde sem internet e
+          o que você escreve não sai do computador.
+        </p>
+      </header>
+
+      <section aria-labelledby="titulo-situacao">
+        <h2 id="titulo-situacao">O que o seu navegador oferece</h2>
+        <dl id="situacao" class="situacao"><div><dt>Verificando</dt><dd>Leva até 10 segundos.</dd></div></dl>
+        <div class="controle">
+          <button id="baixar" type="button" hidden>Baixar o modelo (alguns GB)</button>
+          <button id="traduzir" type="button" class="discreto" hidden>Ativar tradução português e inglês</button>
+          <progress id="progresso" max="1" value="0" aria-label="Progresso do download" hidden></progress>
+          <p id="recado" role="status"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-conversa">
+        <h2 id="titulo-conversa">Conversa</h2>
+        <p id="modo" class="aviso" hidden>
+          <strong>Modo de demonstração.</strong> As respostas abaixo são exemplos escritos à mão, não saída do modelo. Imagem, áudio e
+          ajustes ficam desligados.
+        </p>
+        <div id="sugestoes" class="sugestoes" hidden></div>
+        <ol id="conversa" role="log" aria-label="Mensagens"></ol>
+        <form id="formulario">
+          <label for="pergunta">Sua pergunta</label>
+          <p id="idioma" class="nota"></p>
+          <textarea id="pergunta" rows="3" required maxlength="4000" aria-describedby="idioma"></textarea>
+          <div class="controle">
+            <div class="anexo"><label for="imagem">Imagem</label> <input id="imagem" type="file" accept="image/*" /></div>
+            <div class="anexo"><label for="audio">Áudio</label> <input id="audio" type="file" accept="audio/*" /></div>
+          </div>
+          <div id="ajuste-numeros" class="controle" hidden>
+            <label for="temperatura">Temperatura</label> <input id="temperatura" type="number" min="0" step="0.1" />
+            <label for="top-k">topK</label> <input id="top-k" type="number" min="1" step="1" />
+          </div>
+          <div id="ajuste-modos" class="controle" hidden>
+            <label for="modo-de-amostragem">Variação das respostas</label>
+            <select id="modo-de-amostragem">
+              <option value="most-predictable">a mais previsível</option>
+              <option value="predictable">previsível</option>
+              <option value="balanced" selected>equilibrada</option>
+              <option value="creative">criativa</option>
+              <option value="most-creative">a mais criativa</option>
+            </select>
+          </div>
+          <div class="controle">
+            <button id="enviar" type="submit" disabled>Enviar</button>
+            <button id="parar" type="button" class="discreto" disabled>Parar</button>
+            <button id="recomecar" type="button" class="discreto">Nova conversa</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="confirmacao" aria-labelledby="titulo-confirmacao">
+      <h2 id="titulo-confirmacao">Baixar o modelo do Chrome?</h2>
+      <p>São alguns GB, e o Chrome pede 22 GB livres no disco. O modelo fica guardado no navegador e serve a todos os sites.</p>
+      <form method="dialog" class="controle">
+        <button id="confirmar">Baixar</button>
+        <button class="discreto" autofocus>Cancelar</button>
+      </form>
+    </dialog>
+  </body>
+</html>
